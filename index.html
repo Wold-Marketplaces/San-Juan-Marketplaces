@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>San Juan Marketplaces</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #2596be 0%, #1a5f7a 100%);
+      color: #222222;
+      min-height: 100vh;
+      width: 100%;
+      padding: 1rem;
+    }
+
+    header {
+      width: 100%;
+      padding: 1rem;
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    header h1 {
+      font-size: clamp(1.5rem, 5vw, 2.3rem);
+      margin-bottom: 0.5rem;
+      color: #fff;
+      font-weight: 800;
+      text-shadow: 1px 2px 8px #2596be, 0 1px 0 #1a5f7a;
+    }
+
+    header p {
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      opacity: 1;
+      padding: 0 1rem;
+      color: #fff;
+      font-weight: 600;
+      text-shadow: 1px 2px 8px #2596be, 0 1px 0 #1a5f7a;
+    }
+
+    .market-container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      padding: 0.5rem;
+    }
+
+    .market-card {
+      background-color: #f5f5f5;
+      color: #222222;
+      border-radius: 8px;
+      width: 100%;
+      box-shadow: 0 4px 12px rgba(37, 150, 190, 0.15);
+      transition: transform 0.2s ease-in-out;
+      text-decoration: none;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .market-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(26, 95, 122, 0.18);
+    }
+
+    .card-header {
+      background-color: #2596be;
+      padding: 1rem;
+    }
+
+    .card-header h2 {
+      font-size: clamp(1.1rem, 4vw, 1.25rem);
+      margin-bottom: 0.2rem;
+      color: #ffffff;
+    }
+
+    .card-content {
+      padding: 1rem;
+      flex-grow: 1;
+    }
+
+    .card-content p {
+      margin-bottom: 1rem;
+      line-height: 1.4;
+      font-size: clamp(0.9rem, 3vw, 1rem);
+    }
+
+    .card-link {
+      font-weight: bold;
+      color: #2596be;
+      text-decoration: none;
+      font-size: clamp(0.9rem, 3vw, 1rem);
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+      color: #1a5f7a;
+    }
+
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+      opacity: 1;
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 1px 2px 8px #1976d2, 0 1px 0 #ffb300;
+    }
+
+    /*************************************************************
+    *    SECCIÓN ESPECIAL: Argentina Marketplaces (estilos mejorados)
+    *************************************************************/
+    .marketplaces-section {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 3rem 2rem;
+      border-radius: 1rem;
+      background: linear-gradient(120deg, #f5f5f5 0%, #e3f2fd 100%);
+      box-shadow: 0 4px 12px rgba(37, 150, 190, 0.12);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .marketplaces-section::before,
+    .marketplaces-section::after {
+      content: "";
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background-color: rgba(37, 150, 190, 0.1);
+      z-index: 0;
+      filter: blur(30px);
+    }
+
+    .marketplaces-section::before {
+      top: -50px;
+      left: -50px;
+    }
+
+    .marketplaces-section::after {
+      bottom: -50px;
+      right: -50px;
+    }
+
+    .marketplaces-section h2 {
+      color: #2596be;
+      margin-bottom: 1rem;
+      font-size: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .marketplaces-section p {
+      color: #444;
+      margin-bottom: 2rem;
+      font-size: 1.2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .special-button {
+      background-color: #2596be;
+      color: #ffffff;
+      padding: 0.85rem 1.75rem;
+      border-radius: 0.5rem;
+      text-decoration: none;
+      font-weight: 600;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+      display: inline-block;
+      position: relative;
+      z-index: 1;
+    }
+
+    .special-button:hover {
+      transform: translateY(-3px);
+      background-color: #1a5f7a;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>San Juan Marketplaces</h1>
+    <p>Explora y apoya los comercios locales de las principales ciudades de San Juan.</p>
+  </header>
+
+  <div class="market-container">
+    <!-- San Juan Capital -->
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/index.html?ciudad=San%20Juan%20Capital" class="market-card" target="_blank" rel="noopener noreferrer">
+      <div class="card-header">
+        <h2>San Juan Capital</h2>
+      </div>
+      <div class="card-content">
+        <p>
+          Explora el corazón comercial y cultural de la provincia. La ciudad capital ofrece una amplia variedad de comercios, desde tradicionales hasta modernos, junto con una rica oferta gastronómica y cultural.
+        </p>
+        <span class="card-link">Ir a San Juan Capital &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Rawson -->
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/index.html?ciudad=Rawson" class="market-card" target="_blank" rel="noopener noreferrer">
+      <div class="card-header">
+        <h2>Rawson</h2>
+      </div>
+      <div class="card-content">
+        <p>
+          Descubre el dinámico mercado de Rawson, uno de los departamentos más poblados y activos comercialmente. Encontrarás una gran variedad de comercios locales y emprendimientos emergentes.
+        </p>
+        <span class="card-link">Ir a Rawson &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Rivadavia -->
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/index.html?ciudad=Rivadavia" class="market-card" target="_blank" rel="noopener noreferrer">
+      <div class="card-header">
+        <h2>Rivadavia</h2>
+      </div>
+      <div class="card-content">
+        <p>
+          Explora el marketplace de Rivadavia, zona residencial por excelencia que combina comercios tradicionales con modernos centros comerciales y una creciente oferta gastronómica.
+        </p>
+        <span class="card-link">Ir a Rivadavia &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Chimbas -->
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/index.html?ciudad=Chimbas" class="market-card" target="_blank" rel="noopener noreferrer">
+      <div class="card-header">
+        <h2>Chimbas</h2>
+      </div>
+      <div class="card-content">
+        <p>
+          Visita el marketplace de Chimbas, donde encontrarás una mezcla única de comercios tradicionales y nuevos emprendimientos. Una zona en constante crecimiento comercial.
+        </p>
+        <span class="card-link">Ir a Chimbas &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Santa Lucía -->
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/index.html?ciudad=Santa%20Luc%C3%ADa" class="market-card" target="_blank" rel="noopener noreferrer">
+      <div class="card-header">
+        <h2>Santa Lucía</h2>
+      </div>
+      <div class="card-content">
+        <p>
+          Descubre el mercado de Santa Lucía, un departamento que combina áreas residenciales con zonas comerciales dinámicas, ofreciendo una variada gama de productos y servicios locales.
+        </p>
+        <span class="card-link">Ir a Santa Lucía &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Pocito -->
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/index.html?ciudad=Pocito" class="market-card" target="_blank" rel="noopener noreferrer">
+      <div class="card-header">
+        <h2>Pocito</h2>
+      </div>
+      <div class="card-content">
+        <p>
+          Explora el marketplace de Pocito, reconocido por sus productos agrícolas frescos, comercios tradicionales y una creciente oferta de servicios para la comunidad local.
+        </p>
+        <span class="card-link">Ir a Pocito &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Caucete -->
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/index.html?ciudad=Caucete" class="market-card" target="_blank" rel="noopener noreferrer">
+      <div class="card-header">
+        <h2>Caucete</h2>
+      </div>
+      <div class="card-content">
+        <p>
+          Visita el marketplace de Caucete, importante centro agrícola y vitivinícola. Descubre productos locales, artesanías y la rica tradición comercial de esta región.
+        </p>
+        <span class="card-link">Ir a Caucete &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Valle Fértil -->
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/index.html?ciudad=Valle%20F%C3%A9rtil" class="market-card" target="_blank" rel="noopener noreferrer">
+      <div class="card-header">
+        <h2>Valle Fértil</h2>
+      </div>
+      <div class="card-content">
+        <p>
+          Explora el marketplace de Valle Fértil, destino turístico por excelencia. Encuentra productos artesanales, regionales y servicios turísticos en este paraíso natural.
+        </p>
+        <span class="card-link">Ir a Valle Fértil &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Albardón -->
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/index.html?ciudad=Albard%C3%B3n" class="market-card" target="_blank" rel="noopener noreferrer">
+      <div class="card-header">
+        <h2>Albardón</h2>
+      </div>
+      <div class="card-content">
+        <p>
+          Descubre el mercado de Albardón, tierra de tradiciones y sabores. Encuentra productos agrícolas frescos, artesanías locales y servicios para la comunidad.
+        </p>
+        <span class="card-link">Ir a Albardón &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Zonda -->
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/index.html?ciudad=Zonda" class="market-card" target="_blank" rel="noopener noreferrer">
+      <div class="card-header">
+        <h2>Zonda</h2>
+      </div>
+      <div class="card-content">
+        <p>
+          Visita el marketplace de Zonda, un oasis de tranquilidad y naturaleza. Descubre productos locales, servicios turísticos y la hospitalidad característica de esta región.
+        </p>
+        <span class="card-link">Ir a Zonda &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Calingasta -->
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/index.html?ciudad=Calingasta" class="market-card" target="_blank" rel="noopener noreferrer">
+      <div class="card-header">
+        <h2>Calingasta</h2>
+      </div>
+      <div class="card-content">
+        <p>
+          Explora el marketplace de Calingasta, tierra de montañas y tradiciones. Encuentra productos artesanales, hierbas aromáticas y servicios turísticos en este paraíso cordillerano.
+        </p>
+        <span class="card-link">Ir a Calingasta &rarr;</span>
+      </div>
+    </a>
+
+    <!-- Jáchal -->
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/index.html?ciudad=J%C3%A1chal" class="market-card" target="_blank" rel="noopener noreferrer">
+      <div class="card-header">
+        <h2>Jáchal</h2>
+      </div>
+      <div class="card-content">
+        <p>
+          Descubre el marketplace de Jáchal, cuna de tradiciones y sabores norteños. Encuentra productos regionales, artesanías tradicionales y la auténtica gastronomía local.
+        </p>
+        <span class="card-link">Ir a Jáchal &rarr;</span>
+      </div>
+    </a>
+
+
+  </div>
+
+  <!-- Sección especial: Argentina Marketplaces -->
+  <section class="marketplaces-section">
+    <h2>Argentina Marketplaces</h2>
+    <p>Descubre otros marketplaces en Argentina, expandiendo las oportunidades comerciales.</p>
+    <a href="https://wold-marketplaces.github.io/Ciudades-de-San-Juan/" class="special-button">Ver más</a>
+  </section>
+
+  <footer>
+    &copy; 2025 San Juan Marketplaces. Impulsando el comercio local.
+  </footer>
+</body>
+</html>
+</qodoArtifact>
